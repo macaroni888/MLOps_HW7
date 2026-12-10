@@ -1,0 +1,185 @@
+{
+  "status": "complete",
+  "python": "3.12.7",
+  "os": "macOS-15.0-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu": "Apple M1",
+  "ram_bytes": 8589934592,
+  "hardware": {
+    "cpu_cores": 8,
+    "devices": "Available devices:\n  BLAS: Accelerate (0 MiB, 0 MiB free)\n  MTL0: Apple M1 (5461 MiB, 5460 MiB free)"
+  },
+  "engine_version": "version: 1.1.1 (build 12977, commit 1579b0254)\nbuilt with AppleClang 17.0.0.17000604 for Darwin arm64",
+  "settings": {
+    "server": "/opt/homebrew/bin/llama-server",
+    "model_name": "Qwen2.5-1.5B-Instruct",
+    "model_source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/blob/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "stacks": [
+      {
+        "name": "no_gpu_layers",
+        "model": "/Users/dmitrijsuevalov/MLOps_HW7/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "quant": "Q4_K_M",
+        "gpu_layers": "0"
+      },
+      {
+        "name": "all_gpu_layers",
+        "model": "/Users/dmitrijsuevalov/MLOps_HW7/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "quant": "Q4_K_M",
+        "gpu_layers": "all"
+      }
+    ],
+    "threads": 4,
+    "repeats": 3,
+    "port": 8089,
+    "slots": 3,
+    "context_per_slot": 4096,
+    "short_tokens": 100,
+    "long_tokens": 3072,
+    "timeout_s": 1800,
+    "startup_timeout_s": 300,
+    "rss_interval_s": 0.02
+  },
+  "models": {
+    "/Users/dmitrijsuevalov/MLOps_HW7/models/qwen2.5-1.5b-instruct-q4_k_m.gguf": {
+      "bytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+    }
+  },
+  "launches": [
+    {
+      "stack": "no_gpu_layers",
+      "pid": 39120,
+      "command": [
+        "/opt/homebrew/bin/llama-server",
+        "-m",
+        "/Users/dmitrijsuevalov/MLOps_HW7/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8089",
+        "-ngl",
+        "0",
+        "-np",
+        "3",
+        "-c",
+        "12288",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "off",
+        "--no-kv-offload",
+        "--no-op-offload",
+        "--slots",
+        "--perf",
+        "-lv",
+        "4"
+      ],
+      "log": "/Users/dmitrijsuevalov/MLOps_HW7/logs/20261210T113519Z-6bdf8e1e/no_gpu_layers.log",
+      "slots": [
+        {
+          "id": 0,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        },
+        {
+          "id": 1,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        },
+        {
+          "id": 2,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        }
+      ],
+      "offload_log_matches": [
+        [
+          "0",
+          "29"
+        ]
+      ]
+    },
+    {
+      "stack": "all_gpu_layers",
+      "pid": 40335,
+      "command": [
+        "/opt/homebrew/bin/llama-server",
+        "-m",
+        "/Users/dmitrijsuevalov/MLOps_HW7/models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8089",
+        "-ngl",
+        "all",
+        "-np",
+        "3",
+        "-c",
+        "12288",
+        "-t",
+        "4",
+        "-tb",
+        "4",
+        "-b",
+        "512",
+        "-ub",
+        "128",
+        "-ctk",
+        "f16",
+        "-ctv",
+        "f16",
+        "-fa",
+        "off",
+        "--no-kv-offload",
+        "--no-op-offload",
+        "--slots",
+        "--perf",
+        "-lv",
+        "4"
+      ],
+      "log": "/Users/dmitrijsuevalov/MLOps_HW7/logs/20261210T113519Z-6bdf8e1e/all_gpu_layers.log",
+      "slots": [
+        {
+          "id": 0,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        },
+        {
+          "id": 1,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        },
+        {
+          "id": 2,
+          "n_ctx": 4096,
+          "speculative": false,
+          "is_processing": false
+        }
+      ],
+      "offload_log_matches": [
+        [
+          "29",
+          "29"
+        ]
+      ]
+    }
+  ],
+  "run_id": "20261210T113519Z-6bdf8e1e",
+  "created_utc": "2026-12-10T11:35:20.647954+00:00",
+  "finished_utc": "2026-12-10T12:55:44.979280+00:00"
+}
